@@ -3,30 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Enjamuri Rishikesh - Data Science & AI Enthusiast | Machine Learning Developer">
-    <title>Enjamuri Rishikesh | Data Science Portfolio</title>
+    <meta name="description" content="Enjamuri Rishikesh - Data Science & AI Enthusiast | Building intelligent systems with machine learning">
+    <title>Enjamuri Rishikesh | Data Scientist</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar" id="navbar">
+    <!-- Navigation -->
+    <nav class="navbar">
         <div class="container">
             <div class="nav-content">
-                <div class="logo">
-                    <span class="logo-text">ER</span>
-                </div>
-                <ul class="nav-links" id="navLinks">
+                <div class="logo">ER</div>
+                <ul class="nav-menu" id="navMenu">
                     <li><a href="#home" class="nav-link active">Home</a></li>
                     <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#work" class="nav-link">Work</a></li>
                     <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <button class="mobile-toggle" id="mobileToggle">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -39,41 +37,18 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-left">
-                    <div class="hero-text fade-in">
-                        <h1 class="hero-name">
-                            Hi, I'm <span class="gradient-text">Enjamuri Rishikesh</span>
-                        </h1>
-                        <p class="hero-tagline">Data Science & AI Enthusiast | Machine Learning Developer</p>
-                        <p class="hero-bio">
-                            Passionate about building intelligent systems using machine learning and deep learning. 
-                            Transforming data into actionable insights and innovative AI solutions.
-                        </p>
-                        <div class="hero-buttons">
-                            <a href="#projects" class="btn btn-primary">
-                                <i class="fas fa-code"></i>
-                                View Projects
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="btn btn-outline">
-                                <i class="fab fa-github"></i>
-                                GitHub
-                            </a>
-                        </div>
-                    </div>
+                <h1 class="hero-name">Enjamuri Rishikesh</h1>
+                <p class="hero-role">Data Science & Artificial Intelligence</p>
+                <p class="hero-statement">
+                    Building intelligent systems that transform data into actionable insights. 
+                    Passionate about machine learning, deep learning, and solving real-world problems through AI innovation.
+                </p>
+                <div class="hero-links">
+                    <a href="#work" class="link-primary">Selected Work</a>
+                    <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="link-secondary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
                 </div>
-                <div class="hero-right">
-                    <div class="hero-image-container fade-in-delay">
-                        <div class="hero-image-bg"></div>
-                        <div class="hero-image">
-                            <i class="fas fa-user-astronaut hero-icon"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
             </div>
         </div>
     </section>
@@ -81,31 +56,37 @@
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
+            <div class="about-grid">
                 <div class="about-left">
-                    <p class="about-text">
-                        I'm a Data Science and Artificial Intelligence undergraduate from <strong>IFHE (2026)</strong>, 
-                        passionate about exploring the intersection of data and intelligence. My journey in tech is 
-                        driven by curiosity and the desire to solve real-world problems through innovative AI solutions.
-                    </p>
-                    <p class="about-text">
-                        With hands-on experience in machine learning, deep learning, and data analysis, I've worked 
-                        on projects ranging from demand forecasting systems to CNN-based image classification. I believe 
-                        in continuous learning and staying at the forefront of AI innovation.
-                    </p>
+                    <h2 class="section-title">About</h2>
                 </div>
                 <div class="about-right">
-                    <h3 class="about-subtitle">Career Goal</h3>
-                    <p class="about-text">
-                        Building impactful AI and data-driven systems that solve meaningful problems and make 
-                        technology accessible to everyone.
-                    </p>
-                    <h3 class="about-subtitle">Beyond Code</h3>
-                    <div class="interests">
-                        <span class="interest-tag"><i class="fas fa-gamepad"></i> Video Games</span>
-                        <span class="interest-tag"><i class="fas fa-running"></i> Outdoor Sports</span>
-                        <span class="interest-tag"><i class="fas fa-book"></i> Continuous Learning</span>
+                    <div class="about-content">
+                        <p class="about-text">
+                            I'm a Data Science and Artificial Intelligence undergraduate from IFHE, currently in my final year (2026). 
+                            My journey in tech began with curiosity about how machines learn and has evolved into a passion for 
+                            creating intelligent systems that make a difference.
+                        </p>
+                        <p class="about-text">
+                            I've had the opportunity to intern at DLRL, Hyderabad, where I worked on CNN-based image classification 
+                            and transfer learning. Beyond academics, I find balance in video games and outdoor sports, which keep 
+                            me grounded and creative.
+                        </p>
+                        <p class="about-text">
+                            I believe the best AI solutions come from understanding both the technical complexity and the human 
+                            context. My goal is to build systems that are not just intelligent, but meaningful.
+                        </p>
+                    </div>
+                    <div class="about-interests">
+                        <span class="interest-item">
+                            <i class="fas fa-brain"></i> Machine Learning
+                        </span>
+                        <span class="interest-item">
+                            <i class="fas fa-lightbulb"></i> Problem Solving
+                        </span>
+                        <span class="interest-item">
+                            <i class="fas fa-running"></i> Outdoor Sports
+                        </span>
                     </div>
                 </div>
             </div>
@@ -116,265 +97,184 @@
     <section class="skills" id="skills">
         <div class="container">
             <h2 class="section-title">Skills & Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-code"></i>
-                        Programming
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-card">
-                            <i class="fab fa-python skill-icon"></i>
-                            <span>Python</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-database skill-icon"></i>
-                            <span>SQL</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fab fa-java skill-icon"></i>
-                            <span>Java</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fab fa-js skill-icon"></i>
-                            <span>JavaScript</span>
-                        </div>
+            
+            <div class="skill-category">
+                <h3 class="category-label">Core Programming</h3>
+                <div class="skill-band">
+                    <div class="skill-item">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-database"></i>
+                        <span>SQL</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-java"></i>
+                        <span>Java</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-brain"></i>
-                        ML & Deep Learning
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-card">
-                            <i class="fas fa-robot skill-icon"></i>
-                            <span>Machine Learning</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-network-wired skill-icon"></i>
-                            <span>Deep Learning</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-project-diagram skill-icon"></i>
-                            <span>Neural Networks</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-chart-line skill-icon"></i>
-                            <span>Data Analysis</span>
-                        </div>
+            <div class="skill-category">
+                <h3 class="category-label">Machine Learning & AI</h3>
+                <div class="skill-band">
+                    <div class="skill-item">
+                        <i class="fas fa-robot"></i>
+                        <span>Machine Learning</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Deep Learning</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-image"></i>
+                        <span>Computer Vision</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Data Analysis</span>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-cogs"></i>
-                        Frameworks & Tools
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-card">
-                            <i class="fas fa-fire skill-icon"></i>
-                            <span>TensorFlow</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-fire-alt skill-icon"></i>
-                            <span>PyTorch</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-flask skill-icon"></i>
-                            <span>Flask</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-table skill-icon"></i>
-                            <span>Pandas</span>
-                        </div>
+            <div class="skill-category">
+                <h3 class="category-label">Frameworks & Tools</h3>
+                <div class="skill-band">
+                    <div class="skill-item">
+                        <i class="fas fa-fire"></i>
+                        <span>TensorFlow</span>
                     </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-tools"></i>
-                        Development Tools
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-card">
-                            <i class="fab fa-git-alt skill-icon"></i>
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fab fa-github skill-icon"></i>
-                            <span>GitHub</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-terminal skill-icon"></i>
-                            <span>VS Code</span>
-                        </div>
-                        <div class="skill-card">
-                            <i class="fas fa-cubes skill-icon"></i>
-                            <span>Jupyter</span>
-                        </div>
+                    <div class="skill-item">
+                        <i class="fas fa-fire-alt"></i>
+                        <span>PyTorch</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-flask"></i>
+                        <span>Flask</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-table"></i>
+                        <span>Pandas</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-git-alt"></i>
+                        <span>Git</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
+    <!-- Work/Projects Section -->
+    <section class="work" id="work">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">Building innovative solutions with AI and Machine Learning</p>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
+            <h2 class="section-title">Selected Work</h2>
+            
+            <div class="project-list">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">Smart Demand Forecasting System</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        ML-based system to predict future product demand using historical sales data, 
-                        featuring comprehensive EDA and regression modeling.
+                        ML-based system to predict future product demand using historical sales data, featuring comprehensive 
+                        data preprocessing, exploratory analysis, and regression modeling deployed via Flask.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Pandas</span>
-                        <span class="tech-tag">Scikit-learn</span>
-                        <span class="tech-tag">Flask</span>
-                    </div>
-                </div>
+                    <p class="project-tech">Python · Pandas · Scikit-learn · Flask · Matplotlib</p>
+                </article>
 
-                <!-- Project 2 -->
-                <div class="project-card">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">Image Encryption & Decryption System</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        Secure image encryption system using advanced cryptographic algorithms to protect 
-                        sensitive visual data with robust security protocols.
+                        Secure image encryption system using advanced cryptographic algorithms to protect sensitive visual 
+                        data with robust security protocols and efficient processing.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Cryptography</span>
-                        <span class="tech-tag">OpenCV</span>
-                        <span class="tech-tag">NumPy</span>
-                    </div>
-                </div>
+                    <p class="project-tech">Python · Cryptography · OpenCV · NumPy · Security</p>
+                </article>
 
-                <!-- Project 3 -->
-                <div class="project-card">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">AI Intrusion Detection System</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        AI-powered network security system that detects and prevents intrusions using 
-                        machine learning algorithms for real-time threat analysis.
+                        AI-powered network security system that detects and prevents intrusions using machine learning 
+                        algorithms for real-time threat analysis and automated response.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">ML</span>
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">Security</span>
-                    </div>
-                </div>
+                    <p class="project-tech">Python · Machine Learning · TensorFlow · Cybersecurity</p>
+                </article>
 
-                <!-- Project 4 -->
-                <div class="project-card">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">GANVerse – Image Generation Platform</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        Generative Adversarial Network platform for creating high-quality synthetic images 
-                        with advanced deep learning architectures.
+                        Generative Adversarial Network platform for creating high-quality synthetic images with advanced 
+                        deep learning architectures and intuitive user interface.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">GANs</span>
-                        <span class="tech-tag">Deep Learning</span>
-                        <span class="tech-tag">Computer Vision</span>
-                    </div>
-                </div>
+                    <p class="project-tech">PyTorch · GANs · Deep Learning · Computer Vision</p>
+                </article>
 
-                <!-- Project 5 -->
-                <div class="project-card">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">CNN Image Classification</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        Deep learning model implementing CNN architectures and transfer learning for 
-                        accurate image classification across multiple categories.
+                        Deep learning model implementing CNN architectures and transfer learning techniques for accurate 
+                        image classification across multiple categories with optimized performance.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">CNN</span>
-                        <span class="tech-tag">Transfer Learning</span>
-                        <span class="tech-tag">Keras</span>
-                    </div>
-                </div>
+                    <p class="project-tech">TensorFlow · CNN · Transfer Learning · Keras</p>
+                </article>
 
-                <!-- Project 6 -->
-                <div class="project-card">
+                <article class="project-item">
                     <div class="project-header">
                         <h3 class="project-title">Data Visualization Dashboard</h3>
                         <div class="project-links">
-                            <a href="#" class="project-link" title="View Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
+                            <a href="#" class="project-link">Live Demo</a>
+                            <span class="link-separator">/</span>
+                            <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                     <p class="project-description">
-                        Interactive dashboard for visualizing complex datasets with dynamic charts and 
-                        real-time data insights for business intelligence.
+                        Interactive dashboard for visualizing complex datasets with dynamic charts, real-time data insights, 
+                        and intuitive controls for business intelligence and decision-making.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Plotly</span>
-                        <span class="tech-tag">Dash</span>
-                        <span class="tech-tag">Pandas</span>
-                    </div>
-                </div>
+                    <p class="project-tech">Python · Plotly · Dash · Pandas · Data Visualization</p>
+                </article>
             </div>
         </div>
     </section>
@@ -383,15 +283,15 @@
     <section class="contact" id="contact">
         <div class="container">
             <div class="contact-content">
-                <h2 class="section-title">Let's Connect</h2>
-                <p class="contact-text">
-                    Interested in collaborating or have a project in mind? 
-                    Feel free to reach out!
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="contact-intro">
+                    I'm always interested in hearing about new opportunities, collaborations, 
+                    or just connecting with fellow data enthusiasts.
                 </p>
-                <div class="contact-links">
+                <div class="contact-methods">
                     <a href="mailto:rishienjamuri@gmail.com" class="contact-link">
-                        <i class="fas fa-envelope"></i>
-                        <span>Email</span>
+                        <i class="far fa-envelope"></i>
+                        <span>rishienjamuri@gmail.com</span>
                     </a>
                     <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="contact-link">
                         <i class="fab fa-github"></i>
@@ -409,20 +309,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2026 Enjamuri Rishikesh. All rights reserved.</p>
-                <div class="footer-social">
-                    <a href="https://github.com/Rishikesh-07-Siuu" target="_blank" class="social-icon">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/enjamuri-rishikesh-00366b383" target="_blank" class="social-icon">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:rishienjamuri@gmail.com" class="social-icon">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
+            <p>&copy; 2026 Enjamuri Rishikesh</p>
         </div>
     </footer>
 
