@@ -291,3 +291,7 @@ updateActiveNavLink();
 
 // Log initialization
 console.log('Portfolio initialized successfully');
+<<<<<<< HEAD
+=======
+
+>>>>>>> 9af3919a9001df04bc62f3aaf262d46891133d90
