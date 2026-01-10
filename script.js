@@ -1,42 +1,36 @@
 // ===================================
-// NAVBAR FUNCTIONALITY
+// SMOOTH SCROLLING
 // ===================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const offsetTop = target.offsetTop - 70;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
 
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
+// ===================================
+// NAVBAR SCROLL BEHAVIOR
+// ===================================
+const navbar = document.querySelector('.navbar');
 let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
     
-    if (currentScroll > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+    // Update active nav link
+    updateActiveNavLink();
     
     lastScroll = currentScroll;
-    updateActiveNavLink();
 });
 
-// Mobile menu toggle
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-
-mobileToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    mobileToggle.classList.toggle('active');
-});
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        mobileToggle.classList.remove('active');
-    });
-});
-
-// Update active nav link based on scroll position
+// Update active navigation link
 function updateActiveNavLink() {
     const sections = document.querySelectorAll('section');
     const scrollPosition = window.scrollY + 100;
@@ -58,27 +52,37 @@ function updateActiveNavLink() {
 }
 
 // ===================================
-// SMOOTH SCROLLING
+// MOBILE MENU TOGGLE
 // ===================================
+const mobileToggle = document.getElementById('mobileToggle');
+const navMenu = document.getElementById('navMenu');
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 70;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileToggle.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            mobileToggle.classList.remove('active');
+        });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+            navMenu.classList.remove('active');
+            mobileToggle.classList.remove('active');
         }
     });
-});
+}
 
 // ===================================
-// INTERSECTION OBSERVER (SCROLL ANIMATIONS)
+// INTERSECTION OBSERVER FOR FADE-IN
 // ===================================
-
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -87,266 +91,195 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in');
-            observer.unobserve(entry.target);
+            entry.target.classList.add('visible');
         }
     });
 }, observerOptions);
 
-// Observe all skill categories, project cards, and contact links
-document.querySelectorAll('.skill-category, .project-card, .contact-link').forEach(el => {
+// Observe all project items for fade-in animation
+document.querySelectorAll('.project-item, .skill-category, .about-content').forEach(el => {
+    el.classList.add('fade-in');
     observer.observe(el);
 });
 
 // ===================================
-// TYPING EFFECT FOR HERO (Optional)
+// PROJECT HOVER EFFECTS
 // ===================================
-
-const heroTagline = document.querySelector('.hero-tagline');
-if (heroTagline) {
-    const text = heroTagline.textContent;
-    heroTagline.textContent = '';
-    let i = 0;
-    
-    function typeWriter() {
-        if (i < text.length) {
-            heroTagline.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, 50);
-        }
-    }
-    
-    // Start typing after a brief delay
-    setTimeout(typeWriter, 500);
-}
-
-// ===================================
-// PARTICLE BACKGROUND (OPTIONAL ENHANCEMENT)
-// ===================================
-
-function createParticles() {
-    const hero = document.querySelector('.hero');
-    const particleCount = 50;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.cssText = `
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(56, 189, 248, 0.5);
-            border-radius: 50%;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-            animation: float ${5 + Math.random() * 10}s infinite ease-in-out;
-            animation-delay: ${Math.random() * 5}s;
-        `;
-        hero.appendChild(particle);
-    }
-}
-
-// Uncomment to add particles
-// createParticles();
-
-// ===================================
-// PROJECT CARD TILT EFFECT
-// ===================================
-
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+document.querySelectorAll('.project-item').forEach(item => {
+    item.addEventListener('mouseenter', function() {
+        this.style.transition = 'all 0.3s ease';
     });
 });
 
 // ===================================
-// SKILL CARD ANIMATIONS
+// TYPING EFFECT FOR HERO (Optional subtle effect)
 // ===================================
+function initTypingEffect() {
+    const heroRole = document.querySelector('.hero-role');
+    if (heroRole) {
+        const text = heroRole.textContent;
+        heroRole.textContent = '';
+        heroRole.style.borderRight = '2px solid var(--accent-teal)';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < text.length) {
+                heroRole.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            } else {
+                setTimeout(() => {
+                    heroRole.style.borderRight = 'none';
+                }, 500);
+            }
+        }
+        
+        setTimeout(typeWriter, 300);
+    }
+}
 
-document.querySelectorAll('.skill-card').forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
+// Uncomment to enable typing effect
+// initTypingEffect();
+
+// ===================================
+// COPY EMAIL TO CLIPBOARD
+// ===================================
+const emailLink = document.querySelector('a[href^="mailto:"]');
+if (emailLink) {
+    emailLink.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const email = emailLink.href.replace('mailto:', '');
+        navigator.clipboard.writeText(email).then(() => {
+            // Create temporary notification
+            const notification = document.createElement('div');
+            notification.textContent = 'Email copied to clipboard!';
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--accent-teal);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                z-index: 9999;
+                animation: fadeInOut 2s ease;
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInOut {
+                    0%, 100% { opacity: 0; }
+                    10%, 90% { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+                style.remove();
+            }, 2000);
+        });
+    });
+}
+
+// ===================================
+// SMOOTH REVEAL ON PAGE LOAD
+// ===================================
+window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
     
     setTimeout(() => {
-        card.style.transition = 'all 0.5s ease';
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0)';
-    }, index * 50);
+        document.body.style.opacity = '1';
+    }, 100);
 });
 
 // ===================================
 // DYNAMIC YEAR IN FOOTER
 // ===================================
-
-const footerYear = document.querySelector('.footer-content p');
-if (footerYear) {
+const footerText = document.querySelector('.footer p');
+if (footerText) {
     const currentYear = new Date().getFullYear();
-    footerYear.textContent = `© ${currentYear} Enjamuri Rishikesh. All rights reserved.`;
+    footerText.textContent = `© ${currentYear} Enjamuri Rishikesh`;
 }
+
+// ===================================
+// ACCESSIBILITY: SKIP TO CONTENT
+// ===================================
+function createSkipLink() {
+    const skipLink = document.createElement('a');
+    skipLink.href = '#home';
+    skipLink.className = 'skip-link';
+    skipLink.textContent = 'Skip to main content';
+    skipLink.style.cssText = `
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--accent-teal);
+        color: white;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        z-index: 10000;
+    `;
+    
+    skipLink.addEventListener('focus', () => {
+        skipLink.style.top = '0';
+    });
+    
+    skipLink.addEventListener('blur', () => {
+        skipLink.style.top = '-40px';
+    });
+    
+    document.body.insertBefore(skipLink, document.body.firstChild);
+}
+
+createSkipLink();
+
+// ===================================
+// PERFORMANCE: LAZY LOAD IMAGES
+// ===================================
+document.addEventListener('DOMContentLoaded', () => {
+    const lazyImages = document.querySelectorAll('img[data-src]');
+    
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+    }
+});
 
 // ===================================
 // CONSOLE MESSAGE
 // ===================================
-
-console.log('%c🚀 Portfolio Loaded Successfully!', 'color: #38bdf8; font-size: 16px; font-weight: bold;');
-console.log('%cBuilt with ❤️ by Enjamuri Rishikesh', 'color: #a5b4fc; font-size: 12px;');
-
-// ===================================
-// PERFORMANCE OPTIMIZATION
-// ===================================
-
-// Lazy load images when they come into view
-document.addEventListener('DOMContentLoaded', () => {
-    const lazyImages = document.querySelectorAll('img[data-src]');
-    
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.removeAttribute('data-src');
-                observer.unobserve(img);
-            }
-        });
-    });
-    
-    lazyImages.forEach(img => imageObserver.observe(img));
-});
+console.log('%c✨ Portfolio Loaded', 'color: #0f766e; font-size: 14px; font-weight: bold;');
+console.log('%cDesigned & Built by Enjamuri Rishikesh', 'color: #6b7280; font-size: 12px;');
 
 // ===================================
-// SCROLL PROGRESS INDICATOR (Optional)
+// ANALYTICS (Optional)
 // ===================================
-
-function createScrollProgress() {
-    const progressBar = document.createElement('div');
-    progressBar.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #38bdf8, #a5b4fc);
-        z-index: 9999;
-        transition: width 0.1s ease;
-    `;
-    document.body.appendChild(progressBar);
-    
-    window.addEventListener('scroll', () => {
-        const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (window.scrollY / windowHeight) * 100;
-        progressBar.style.width = scrolled + '%';
-    });
+function trackEvent(eventName, eventData) {
+    // Placeholder for analytics tracking
+    console.log('Event:', eventName, eventData);
 }
 
-// Uncomment to add scroll progress
-// createScrollProgress();
-
-// ===================================
-// CONTACT FORM VALIDATION (If adding a form)
-// ===================================
-
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form values
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const message = document.getElementById('message').value;
-        
-        // Basic validation
-        if (name && email && message) {
-            // Here you would typically send the form data to a server
-            console.log('Form submitted:', { name, email, message });
-            alert('Thank you for your message! I will get back to you soon.');
-            contactForm.reset();
-        } else {
-            alert('Please fill in all fields.');
-        }
-    });
-}
-
-// ===================================
-// THEME TOGGLE (Optional Dark/Light mode)
-// ===================================
-
-function initThemeToggle() {
-    const themeToggle = document.createElement('button');
-    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-    themeToggle.style.cssText = `
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: var(--accent-blue);
-        color: var(--bg-primary);
-        border: none;
-        font-size: 1.25rem;
-        cursor: pointer;
-        z-index: 999;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
-    `;
-    
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('light-mode');
-        const icon = themeToggle.querySelector('i');
-        icon.classList.toggle('fa-moon');
-        icon.classList.toggle('fa-sun');
-    });
-    
-    document.body.appendChild(themeToggle);
-}
-
-// Uncomment to add theme toggle
-// initThemeToggle();
-
-// ===================================
-// EMAIL COPY FUNCTIONALITY
-// ===================================
-
-const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
-emailLinks.forEach(link => {
-    link.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-        const email = link.href.replace('mailto:', '');
-        navigator.clipboard.writeText(email).then(() => {
-            // Create a temporary tooltip
-            const tooltip = document.createElement('div');
-            tooltip.textContent = 'Email copied!';
-            tooltip.style.cssText = `
-                position: fixed;
-                top: ${e.clientY}px;
-                left: ${e.clientX}px;
-                background: var(--accent-blue);
-                color: var(--bg-primary);
-                padding: 0.5rem 1rem;
-                border-radius: 4px;
-                font-size: 0.9rem;
-                z-index: 9999;
-                pointer-events: none;
-            `;
-            document.body.appendChild(tooltip);
-            
-            setTimeout(() => {
-                tooltip.remove();
-            }, 2000);
+// Track project link clicks
+document.querySelectorAll('.project-link').forEach(link => {
+    link.addEventListener('click', () => {
+        trackEvent('project_link_clicked', {
+            project: link.closest('.project-item').querySelector('.project-title').textContent
         });
     });
 });
@@ -354,15 +287,7 @@ emailLinks.forEach(link => {
 // ===================================
 // INITIALIZE
 // ===================================
-
-// Call initial functions
 updateActiveNavLink();
 
-// Log portfolio statistics
-const stats = {
-    sections: document.querySelectorAll('section').length,
-    projects: document.querySelectorAll('.project-card').length,
-    skills: document.querySelectorAll('.skill-card').length
-};
-
-console.log('Portfolio Statistics:', stats);
+// Log initialization
+console.log('Portfolio initialized successfully');
